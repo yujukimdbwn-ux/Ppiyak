@@ -1,0 +1,95 @@
+:root {
+  --ink: #4d3a28;
+  --yellow: #ffd54f;
+  --orange: #ff9d39;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  color: var(--ink);
+  font-family: "Gaegu", system-ui, sans-serif;
+  background: radial-gradient(circle at 20% 10%, #fff9dc 0 12%, transparent 13%), linear-gradient(145deg, #ffed93, #ffc96a);
+}
+
+.game-shell {
+  width: min(94vw, 780px);
+  height: min(92vh, 760px);
+  min-height: 540px;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  overflow: hidden;
+  border: 7px solid #fff8df;
+  border-radius: 32px;
+  background: #b9e8ff;
+  box-shadow: 0 18px 0 #d98a3a, 0 28px 50px #9c622c66;
+}
+
+.topbar, footer { background: #fff8df; }
+.topbar {
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 13px 22px 12px;
+  box-shadow: 0 3px 9px #6f9c9e25;
+}
+.brand { font: 700 clamp(25px, 5vw, 36px) "Jua", sans-serif; letter-spacing: .5px; }
+.brand span { display: inline-block; transform: rotate(-10deg); }
+.score-card { min-width: 110px; text-align: center; line-height: 1; }
+.score-label { display: block; color: #e67c2d; font: 700 14px "Jua", sans-serif; letter-spacing: 1px; }
+#score { font: 700 39px "Jua", sans-serif; color: #443227; }
+
+.play-area { position: relative; isolation: isolate; overflow: hidden; cursor: crosshair; background: linear-gradient(#a9e4ff 0 68%, #8ad469 68%); }
+.sun { position: absolute; top: 5%; right: 7%; width: 82px; aspect-ratio: 1; border-radius: 50%; background: #fff099; box-shadow: 0 0 0 12px #fff09944, 0 0 45px #fffbd3; }
+.cloud { position: absolute; color: #fff; font-size: clamp(90px, 17vw, 140px); line-height: .7; opacity: .93; filter: drop-shadow(0 5px 1px #75b8d326); animation: drift 12s ease-in-out infinite alternate; }
+.cloud-one { top: 17%; left: 3%; }
+.cloud-two { top: 36%; right: 18%; font-size: clamp(62px, 12vw, 95px); animation-delay: -5s; }
+
+.hint { position: absolute; z-index: 2; top: 43%; left: 50%; width: 250px; text-align: center; transform: translate(-50%, -50%); color: #fffdf2; text-shadow: 0 3px 0 #5e9a4d; pointer-events: none; transition: opacity .25s, transform .25s; }
+.hint.hidden { opacity: 0; transform: translate(-50%, -60%); }
+.hint-chick { display: block; font-size: 60px; animation: hop .7s ease-in-out infinite alternate; }
+.hint p { margin: 5px 0; font: 700 25px "Jua", sans-serif; }
+
+.grass { position: absolute; right: -5%; left: -5%; background: #69bd52; border-radius: 50% 50% 0 0; }
+.grass-back { z-index: -1; height: 21%; bottom: -9%; transform: rotate(-2deg); }
+.grass-front { z-index: 4; height: 12%; bottom: -7%; background: #4cae49; transform: rotate(2deg); pointer-events: none; }
+
+.chick {
+  position: absolute;
+  z-index: 3;
+  width: clamp(68px, 13vw, 96px);
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  background: #ffd948;
+  box-shadow: inset -8px -9px 0 #f3b830, inset 7px 5px 0 #ffeb82, 0 7px 0 #bd81322e;
+  transform: translate(-50%, -50%);
+  animation: chick-wobble .55s ease-in-out infinite alternate;
+  -webkit-tap-highlight-color: transparent;
+}
+.chick::before, .chick::after { content: ""; position: absolute; z-index: -1; top: 43%; width: 28%; height: 35%; border-radius: 50% 45% 50% 42%; background: #f6bd32; }
+.chick::before { left: -14%; transform: rotate(27deg); }
+.chick::after { right: -14%; transform: rotate(-27deg); }
+.eye { position: absolute; top: 34%; width: 8%; aspect-ratio: 1; border-radius: 50%; background: #443227; }
+.eye.left { left: 33%; }.eye.right { right: 33%; }
+.beak { position: absolute; top: 49%; left: 50%; width: 19%; height: 15%; background: var(--orange); clip-path: polygon(0 0, 100% 50%, 0 100%); transform: translateX(-42%); }
+.cheek { position: absolute; top: 55%; width: 13%; height: 7%; border-radius: 50%; background: #f6ab74aa; }.cheek.left { left: 19%; }.cheek.right { right: 19%; }
+
+.pop { position: absolute; z-index: 8; color: #fff; font: 700 32px "Jua", sans-serif; text-shadow: 0 3px 0 #d8752d; pointer-events: none; transform: translate(-50%, -50%); animation: score-pop .75s ease-out forwards; }
+footer { z-index: 3; display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 9px 18px; font-size: 19px; font-weight: 700; }
+button#resetButton { border: 0; border-radius: 100px; padding: 8px 14px; color: #fffdf2; font: 700 17px "Jua", sans-serif; background: #ef9651; box-shadow: 0 3px 0 #c56a34; cursor: pointer; } button#resetButton:active { transform: translateY(2px); box-shadow: 0 1px 0 #c56a34; }
+
+@keyframes chick-wobble { to { transform: translate(-50%, -54%) rotate(4deg); } }
+@keyframes hop { to { transform: translateY(-7px) rotate(7deg); } }
+@keyframes drift { to { transform: translateX(25px); } }
+@keyframes score-pop { 0% { opacity: 0; transform: translate(-50%, 10px) scale(.5); } 25% { opacity: 1; transform: translate(-50%, -12px) scale(1.15); } 100% { opacity: 0; transform: translate(-50%, -70px) scale(.9); } }
+
+@media (max-width: 480px) { .game-shell { width: 100vw; height: 100vh; min-height: 0; border: 0; border-radius: 0; box-shadow: none; } .topbar { padding: 11px 15px; } .score-card { min-width: 78px; } #score { font-size: 33px; } footer { padding: 8px 12px; font-size: 16px; } }

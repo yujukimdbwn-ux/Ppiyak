@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>삐약! 병아리 톡톡</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Jua&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="game-shell">
+    <header class="topbar">
+      <div class="brand"><span>🐣</span> 삐약! 톡톡</div>
+      <div class="score-card" aria-live="polite">
+        <span class="score-label">SCORE</span>
+        <strong id="score">0</strong>
+      </div>
+    </header>
+
+    <section class="play-area" id="playArea" aria-label="병아리 게임 화면">
+      <div class="sun"></div>
+      <div class="cloud cloud-one">☁</div>
+      <div class="cloud cloud-two">☁</div>
+      <div class="hint" id="hint">
+        <span class="hint-chick">🐥</span>
+        <p>병아리를 톡! 터치해 보세요</p>
+      </div>
+      <div class="grass grass-back"></div>
+      <div class="grass grass-front"></div>
+    </section>
+
+    <footer>
+      <span>병아리가 나타나면 빠르게 잡아보세요!</span>
+      <button id="resetButton" type="button">다시 시작</button>
+    </footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
